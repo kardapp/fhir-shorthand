@@ -12,6 +12,7 @@ Description: "Transaction bundle used to submit a coherent genomic case to GDR i
 * entry ^slicing.discriminator.type = #profile
 * entry ^slicing.discriminator.path = "resource"
 * entry ^slicing.rules = #open
+* entry ^slicing.description = "Entries are sliced by the profile of the contained resource."
 * entry contains
     stockholmGenomicStudyProcedure 1..1 and
     stockholmGenomicPatient 1..1 and
@@ -33,7 +34,7 @@ Description: "Transaction bundle used to submit a coherent genomic case to GDR i
 * entry[stockholmGenomicDataFile].resource only StockholmGenomicDataFile
 * entry[stockholmGenomicDevice].resource only StockholmGenomicDevice
 * entry[stockholmGenomicRelatedPerson].resource only StockholmGenomicRelatedPerson
-* entry 7..* MS
+* entry MS
   * ^short = "Entries that together describe one genomic case"
   * ^definition = "Each entry contributes one resource in the submitted genomic case and is required for coherent case ingestion in GDR."
 * entry.fullUrl 1..1 MS
