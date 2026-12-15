@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Bygg IG med Publisher",
+			"type": "shell",
+			"command": "Set-Location 'GDRFirstRelease'; $env:JAVA_TOOL_OPTIONS = '-Dfile.encoding=UTF-8'; java -jar 'input-cache\\publisher.jar' -ig .; exit $LASTEXITCODE",
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

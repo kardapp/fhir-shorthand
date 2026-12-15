@@ -22,7 +22,7 @@ Description: "Core GenomicStudy profile that represents a genomic case and conne
 * identifier ^requirements = "Two identifiers are used to identify the case, one assigned by the requester and one assigned by the laboratory. The identifier can be used for both the requester and the laboratory as a search parameter"
 * identifier contains
     requester-case-identifier 0..1 MS and
-    laboratory-case-identifier 0..1 MS
+    laboratory-case-identifier 1..1 MS
 * identifier ^short = "Case identifiers from requester and laboratory"
 * identifier ^definition = "Business identifiers used to track one genomic case across requester and performing laboratory systems."
 * identifier[requester-case-identifier].system 1..1

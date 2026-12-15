@@ -14,24 +14,38 @@ FHIR Shorthand (FSH) är ett domänspecifikt språk för att definiera FHIR-arte
 
 ## Förutsättningar – program som måste installeras
 
-Dessa verktyg behövs för att kunna arbeta med FSH och köra IG Publisher lokalt.
+För normal utveckling i teamet räcker det att kunna redigera FSH och köra SUSHI lokalt.
+Själva fullbygget (IG Publisher + Jekyll + QA) körs i GitHub Actions.
 
 | Program | Varför det behövs |
 |---|---|
 | **Node.js + npm** | Krävs för att installera och köra SUSHI. |
-| **SUSHI** | Kompilerar `.fsh`-filer till FHIR JSON-resurser. Körs automatiskt av IG Publisher som ett försteg. |
-| **Java JDK 17+** | IG Publisher (`publisher.jar`) är en Java-applikation. Vi använder Eclipse Adoptium (Temurin). |
-| **Ruby** | Jekyll är skrivet i Ruby och kräver Ruby-miljön. |
-| **Jekyll** | IG Publisher använder Jekyll för att bygga de statiska HTML-sidorna i `output/`. |
+| **SUSHI** | Kompilerar `.fsh`-filer till FHIR JSON-resurser för commit/PR. |
+| **FHIR Shorthand VS Code-extension** | Bättre redigeringsstöd, validering och snabbare onboarding. |
 
 ### Installationsordning (Windows)
 1. Installera [Node.js](https://nodejs.org/) (version 18 eller högre).
 2. Installera SUSHI: `npm install -g fsh-sushi`
-3. Installera [Eclipse Adoptium JDK](https://adoptium.net/) (version 17 eller högre).
-4. Installera [Ruby+Devkit](https://rubyinstaller.org/downloads/) via RubyInstaller för Windows.
-5. Installera Jekyll: `gem install jekyll bundler`
-6. Ladda ner `publisher.jar` via skriptet `_updatePublisher.bat` i `GDRFirstRelease/`.
-7. Installera [FHIR Shorthand VS Code-extension](https://marketplace.visualstudio.com/items?itemName=FHIR-Shorthand.vscode-fsh).
+3. Installera [FHIR Shorthand VS Code-extension](https://marketplace.visualstudio.com/items?itemName=FHIR-Shorthand.vscode-fsh).
+
+### Snabbstart för ny kollega (utan IG Publisher)
+Kör detta i `GDRFirstRelease/`:
+
+```powershell
+Set-Location "C:\Users\fz71\github\fhir-shorthand\GDRFirstRelease"
+sushi .
+```
+
+Detta verifierar FSH lokalt och genererar JSON i `fsh-generated/resources/`.
+Full validering och HTML-bygg sker sedan i GitHub Actions när du öppnar PR.
+
+### Valfritt: full lokal IG-bygg
+Behövs endast om man aktivt vill felsöka IG Publisher lokalt.
+
+1. Installera [Eclipse Adoptium JDK](https://adoptium.net/) (version 17 eller högre).
+2. Installera [Ruby+Devkit](https://rubyinstaller.org/downloads/) via RubyInstaller för Windows.
+3. Installera Jekyll: `gem install jekyll bundler`
+4. Ladda ner `publisher.jar` via skriptet `_updatePublisher.bat` i `GDRFirstRelease/`.
 
 > **Alternativ:** Öppna repot i GitHub Codespaces (knappen högst upp) – Node.js och SUSHI är förkonfigurerade där.
 
@@ -56,8 +70,10 @@ Dessa verktyg behövs för att kunna arbeta med FSH och köra IG Publisher lokal
 - `sushi-config.yaml` konfigurerar IG:t och deklarerar beroenden till externa IG:n.
 - SUSHI körs automatiskt av IG Publisher, men kan även köras manuellt: `sushi .`
 
-### 4. Bygga och validera (IG Publisher)
-Se nästa avsnitt.
+### 4. Bygga och validera
+- Lokal standard: kör endast `sushi .` för snabb återkoppling.
+- Fullbygge: körs i GitHub Actions på PR/merge.
+- Lokal IG Publisher-körning används bara vid riktad felsökning.
 
 ### 5. Best practices
 - `simplifier-json/` används bara för nedladdade originalfiler – konvertera alltid vidare till FSH.
@@ -139,6 +155,11 @@ Det är **inte ett blockerande fel** – bygget slutförs ändå och terminologi
 ## CI/CD – GitHub Actions
 
 IG:t byggs automatiskt av GitHub Actions med samma kedja som lokalt (SUSHI → IG Publisher → Jekyll). Ingenting behöver installeras lokalt för att få ett bygge.
+
+### Teamets riktlinje
+- Alla gör lokal utveckling med SUSHI.
+- Ingen behöver köra IG Publisher lokalt i vardagsflödet.
+- PR ska passera `IG build (CI)` innan merge.
 
 ### Workflows
 
