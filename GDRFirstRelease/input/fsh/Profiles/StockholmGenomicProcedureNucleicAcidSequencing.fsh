@@ -42,8 +42,8 @@ Description: "Procedure profile for nucleic acid sequencing performed within the
     * display = "Nucleic acid sequencing (procedure)" (exactly)
 * subject only Reference(Patient) 
 * subject MS
-* performer
-  * actor MS
+* performer 1..1
+  * actor 1..1  MS
   * actor only Reference(Organization)
     * ^requirements = "The procedure must be linked to the organization that performed the Nucleic Acid Sequencing, typically a genomic laboratory. This can be done with a reference to an Organization resource or with an identifier for the organization if a reference is not possible."
     * ^definition = "The performer is the organization that is responsible for the procedure. In this case, the laboratory that performs the Nucleic Acid Sequencing." 
@@ -54,7 +54,7 @@ Description: "Procedure profile for nucleic acid sequencing performed within the
       * value 1..1
       * system ^comment = "Currently, a local system URL (e.g. http://gmck.se/clarity-lims) is used as the identifier for the laboratory. When HSA-ID/kombika is available, e.g. urn:oid:1.2.752.29.4.71 should be used."
     * display ^comment = "Can be set automatically to the laboratory's organization when possible. Otherwise, it may be left blank."
-  * onBehalfOf MS
+  * onBehalfOf 1..1 MS
   * onBehalfOf only Reference(Organization)
     * ^requirements = "The Nucleic Acid Sequencing procedure should be linked to the organization that requested the analysis, typically another diagnostic unit. This can be done with a reference to an Organization resource or with an identifier for the organization if a reference is not possible."
     * ^definition = "The organization the device or practitioner was acting on behalf of. Note that if this element is empty, the perfomer Nucleic Acid Sequencing profile is used."
