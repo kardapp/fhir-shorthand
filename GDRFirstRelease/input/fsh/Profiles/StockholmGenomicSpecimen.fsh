@@ -7,7 +7,7 @@ Description: "Profile to store the data about the specimen used in the genomic s
 * ^status = #draft
 * ^purpose = "The purpose of this profile is to represent the specimen used in the genomic study. It is used to relate patients, procedures and result files to a certain specimen."
 * extension contains 
-    StockholmGenomicSpecimenExtensionSource named specimen-source 0..*
+  StockholmGenomicSpecimenExtensionSource named specimen-source 0..* and
     StockholmGenomicSpecimenExtensionTumourSpecimen named tumour-specimen 0..1
 * extension[specimen-source] MS
   * ^short = "Clinical source of the specimen"

@@ -9,6 +9,12 @@ Description: "Example nucleic acid sequencing procedure."
 * category.coding[0].code = #117040002
 * category.coding[0].display = "Nucleic acid sequencing (procedure)"
 * subject = Reference(StockholmGenomicPatientExample)
+* performer.actor.type = "Organization"
+* performer.actor.identifier.system = "https://example.org/fhir/NamingSystem/organization"
+* performer.actor.identifier.value = "example-laboratory"
+* performer.onBehalfOf.type = "Organization"
+* performer.onBehalfOf.identifier.system = "https://example.org/fhir/NamingSystem/organization"
+* performer.onBehalfOf.identifier.value = "example-requester"
 * usedReference = Reference(BioinformaticsPipelineDevice-Example)
 * partOf = Reference(StockholmGenomicProcedureLaboratoryProcessExample)
 * extension[nucleic-acid-sequencing-result].valueReference = Reference(StockholmGenomicDataFileExample)

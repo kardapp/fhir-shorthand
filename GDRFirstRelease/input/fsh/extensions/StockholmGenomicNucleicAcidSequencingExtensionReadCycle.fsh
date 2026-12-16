@@ -18,4 +18,4 @@ Context: Procedure
   * ^definition = "Specifies whether the read is paired-end or single-end."
   * value[x] 1..
   * value[x] only CodeableConcept
-  * value[x] from StockholmGenomicReadTypeVS (required)
+  * value[x] from StockholmGenomicNucleicAcidSequencingReadTypeVS (required)
