@@ -15,7 +15,7 @@ Description: "Profile for metadata and links to genomic data files included in a
 * identifier ..0
 * status = #current (exactly)
   * ^definition = "The status of this document reference. Fixed value to 'current' in GDR MVP."
-* subject only Reference(Patient)   76666666666                                     
+* subject only Reference(Patient)                                       
   * ^short = "Patient that the file content is about"
   * ^definition = "Subject links the data file metadata to the patient/proband context for the genomic case."
 * securityLabel ..0
